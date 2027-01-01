@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "codec": "tiny-bytes-v1",
+  "vocab_size": 262,
+  "byte_offset": 6,
+  "special_ids": {"pad": 0, "bos": 1, "eos": 2, "user": 3, "assistant": 4, "end": 5}
+}

@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minigpt"
+version = "0.1.0"
+description = "Local MiniGPT research contracts and chat demo"
+requires-python = ">=3.11,<3.15"
+dependencies = ["pydantic>=2.11,<3"]
+
+[project.optional-dependencies]
+prepare = ["tokenizers>=0.21,<1", "numpy>=2,<3"]
+inference = ["torch>=2.7,<3", "numpy>=2,<3", "tokenizers>=0.21,<1", "safetensors>=0.5,<1"]
+engine-local = ["minigpt[inference]"]
+engine-cloud = ["minigpt[engine-local]", "azure-storage-blob>=12,<13", "azure-identity>=1,<2"]
+web-demo = ["fastapi>=0.121,<1", "uvicorn>=0.34,<1"]
+web-model = ["minigpt[web-demo,inference]"]
+dev = ["pytest>=8,<10", "httpx>=0.27,<1", "ruff>=0.12,<1", "mypy>=1.16,<3"]
+
+[tool.setuptools]
+include-package-data = false
+package-dir = {minigpt = "src/minigpt", web = "web"}
+
+[tool.setuptools.packages.find]
+where = ["src", "."]
+include = ["minigpt", "minigpt.*", "web"]
+namespaces = false
+
+[tool.setuptools.package-data]
+web = ["static/*.html", "static/*.js", "static/*.css", "static/*.svg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "."]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src/minigpt"]
+plugins = ["pydantic.mypy"]
+
+[tool.uv]
+environments = [
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "src/minigpt/**/*.py" },
+    { file = "web/*.py" },
+    { file = "web/static/*" },
+]

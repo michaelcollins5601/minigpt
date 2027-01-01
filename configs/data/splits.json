@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "tiny-synthetic",
+  "train": {
+    "cat": "The little cat found a red hat.",
+    "dog": "The brave dog saw a green bird."
+  },
+  "validation": {
+    "boat": "A blue boat floated on the sea."
+  }
+}

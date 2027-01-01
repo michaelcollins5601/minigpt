@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "profile_id": "tiny-pt-v1",
+  "phase": "pt",
+  "split": "train",
+  "context_length": 32,
+  "precision": "fp32",
+  "targets_per_update": 32,
+  "schedule": "constant-v1",
+  "learning_rate": 0.001,
+  "save_every_updates": 1,
+  "evaluate_every_updates": 2
+}

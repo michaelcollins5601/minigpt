@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "provenance": "tiny-synthetic",
+  "vocab_size": 262,
+  "context_length": 32,
+  "targets_per_update": 32,
+  "train_targets": 64,
+  "validation_targets": 32,
+  "tokenizer": {
+    "schema_version": 1,
+    "artifact_id": "tiny-tokenizer",
+    "kind": "tokenizer",
+    "sha256": "c4dbd4b45e675b6a94a451c1a740da760fbbdda95aa0651eb6ff1539602ce110",
+    "size_bytes": 181,
+    "uri": "tokenizer.json"
+  },
+  "template": {
+    "schema_version": 1,
+    "artifact_id": "tiny-template",
+    "kind": "template",
+    "sha256": "4352dda9539d5dc2ffcc31a5327df4775722ed435610f188f6cb81f82c89f3c7",
+    "size_bytes": 176,
+    "uri": "template.json"
+  },
+  "splits": {
+    "schema_version": 1,
+    "artifact_id": "tiny-splits",
+    "kind": "splits",
+    "sha256": "00def77efd6506436ae4f44e599a21ee37f32ff3592d8cd07336a0f3c7801dd9",
+    "size_bytes": 234,
+    "uri": "splits.json"
+  },
+  "stream_plan": {
+    "schema_version": 1,
+    "artifact_id": "tiny-stream_plan",
+    "kind": "stream_plan",
+    "sha256": "3532bbc5a714fbded471f9f8ba17c5789245504632b0b3c719193e3b7eef77b6",
+    "size_bytes": 138,
+    "uri": "stream_plan.json"
+  }
+}

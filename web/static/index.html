@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>MiniGPT</title>
+  <script src="/theme.js"></script>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body class="welcome">
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="panel" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 4v16"/>
+    </symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7" stroke-width="2.2"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor"/></symbol>
+    <symbol id="dots" viewBox="0 0 24 24">
+      <g fill="currentColor" stroke="none">
+        <circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>
+      </g>
+    </symbol>
+    <symbol id="pencil" viewBox="0 0 24 24">
+      <path d="m15 5 4 4M4 16 17.2 2.8a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/>
+    </symbol>
+    <symbol id="pin-icon" viewBox="0 0 24 24">
+      <path d="m14 3 7 7m-8-6-5 6-4 1 9 9 1-4 6-5M8.5 15.5 3 21"/>
+    </symbol>
+    <symbol id="unpin-icon" viewBox="0 0 24 24">
+      <path d="m14 3 7 7m-8-6-2.5 3m-3 3-3.5 1 9 9 1-4m2.5-2 3.5-3M8.5 15.5 3 21M3 3l18 18"/>
+    </symbol>
+    <symbol id="copy-icon" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="retry" viewBox="0 0 24 24">
+      <path d="M3 10a9 9 0 0 1 15-5l3 3m0-5v5h-5m5 6a9 9 0 0 1-15 5l-3-3m0 5v-5h5"/>
+    </symbol>
+  </svg>
+
+  <button id="veil" aria-label="Close conversations" tabindex="-1" hidden></button>
+  <aside id="sidebar" aria-label="Chat history">
+    <div class="brandrow">
+      <span class="brand"><img src="/mark.svg" width="25" height="25" alt="">MiniGPT</span>
+      <button id="collapse" aria-label="Close sidebar"><svg aria-hidden="true"><use href="#panel"/></svg></button>
+    </div>
+    <button class="new-chat create">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+      New chat
+    </button>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="search" type="search" aria-label="Search chats" placeholder="Search chats" autocomplete="off">
+    </label>
+    <nav aria-label="Conversations"></nav>
+    <div class="devlink">
+      <svg aria-hidden="true"><use href="#code"/></svg>Developer mode
+      <button class="dev switch" aria-label="Developer mode" aria-pressed="false"></button>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div class="tools">
+        <button id="expand" aria-label="Open conversations" aria-controls="sidebar" aria-expanded="false">
+          <svg aria-hidden="true"><use href="#panel"/></svg>
+        </button>
+        <button class="new-chat" aria-label="New chat">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6M18 3a2 2 0 1 1 3 3L11 16l-4 1 1-4Z"/>
+          </svg>
+        </button>
+      </div>
+      <span id="subject" dir="auto"></span>
+      <button class="dev quickdev" aria-label="Developer mode" aria-pressed="false">
+        <svg aria-hidden="true"><use href="#code"/></svg>
+      </button>
+      <div class="appearance">
+        <button id="theme-toggle" aria-label="Theme" aria-controls="theme" aria-expanded="false"></button>
+        <div id="theme" role="group" aria-label="Theme options" hidden>
+          <button value="dark" aria-label="Dark" title="Dark">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.9 13.4A9 9 0 1 1 10.6 3.1a7.5 7.5 0 0 0 10.3 10.3Z"/>
+            </svg>
+          </button>
+          <button value="light" aria-label="Light" title="Light">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+            </svg>
+          </button>
+          <button value="system" aria-label="System" title="System">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2.5" y="4" width="19" height="13" rx="2.5"/>
+              <path d="M12 17v3m-4 0h8"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <button id="options" aria-label="Conversation options" aria-controls="popup" aria-expanded="false" hidden>
+        <svg aria-hidden="true"><use href="#dots"/></svg>
+      </button>
+    </header>
+
+    <div id="popup" hidden>
+      <div id="choices">
+        <button id="pin"><svg aria-hidden="true"><use href="#pin-icon"/></svg><span>Pin chat</span></button>
+        <button id="rename"><svg aria-hidden="true"><use href="#pencil"/></svg><span>Rename</span></button>
+        <button id="export">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+          <span>Export as .txt</span>
+        </button>
+        <button id="delete" class="danger">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>
+          <span>Delete chat</span>
+        </button>
+      </div>
+      <form id="rename-form" hidden>
+        <input aria-label="Chat title" maxlength="80" required dir="auto">
+        <button type="submit">Save</button>
+        <button class="cancel" type="button">Cancel</button>
+      </form>
+      <div id="confirmation" hidden>
+        <span dir="auto"></span>
+        <button id="confirm" class="danger">Confirm deletion</button>
+        <button class="cancel">Cancel</button>
+      </div>
+    </div>
+
+    <div class="paper">
+      <div class="empty">
+        <img src="/mark.svg" width="58" height="58" alt="">
+        <h1>What’s on your mind?</h1>
+      </div>
+      <div id="log" role="log" aria-label="Messages" tabindex="0"></div>
+      <button id="jump" aria-label="Jump to bottom" title="Jump to bottom" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+      </button>
+      <div id="error" role="alert" hidden></div>
+      <div id="metrics" hidden><b>Demo</b><span></span></div>
+      <form id="composer">
+        <textarea rows="1" placeholder="Message MiniGPT" aria-label="Message MiniGPT" maxlength="4000" dir="auto"></textarea>
+        <button id="send" type="submit" aria-label="Send message">
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <template id="chat-row">
+    <div class="chat-row">
+      <button class="chat-title"><span dir="auto"></span></button>
+      <button class="row-options" aria-controls="popup" aria-expanded="false">
+        <svg aria-hidden="true"><use href="#dots"/></svg>
+      </button>
+    </div>
+  </template>
+  <template id="editor">
+    <form class="message-editor">
+      <textarea aria-label="Edit message" maxlength="4000" rows="2" dir="auto" required></textarea>
+      <small>Saves a new chat. The original stays unchanged.</small>
+      <div class="editor-actions">
+        <button type="button" class="cancel">Cancel</button>
+        <button type="submit" class="save">Save &amp; send</button>
+      </div>
+    </form>
+  </template>
+  <template id="message">
+    <div class="turn">
+      <img src="/mark.svg" width="23" height="23" alt="MiniGPT">
+      <div class="message-body">
+        <div class="copy" dir="auto"></div>
+        <div class="message-actions">
+          <button class="copy-message" title="Copy message" aria-label="Copy message">
+            <svg aria-hidden="true"><use href="#copy-icon"/></svg>
+          </button>
+          <button class="edit-message" title="Edit message" aria-label="Edit message">
+            <svg aria-hidden="true"><use href="#pencil"/></svg>
+          </button>
+          <button class="regenerate" title="Regenerate reply" aria-label="Regenerate reply">
+            <svg aria-hidden="true"><use href="#retry"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </template>
+</body>
+</html>

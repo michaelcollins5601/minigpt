@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "profile_id": "tiny-validation-v1",
+  "split": "validation",
+  "context_length": 32,
+  "precision": "fp32",
+  "max_targets": 32,
+  "reducer": "pooled-nll-v1"
+}

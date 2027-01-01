@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "candidate_id": "B",
+  "layers": 12,
+  "width": 640,
+  "heads": 10,
+  "ffn_width": 1704
+}

@@ -1,0 +1,67 @@
+# Local settings and credentials
+.DS_Store
+.idea/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.cache/
+
+# Keep preparation scripts, manifests and evaluation summaries in Git
+/data/raw/
+/data/processed/
+/data/tokenized/
+/data/cache/
+/datasets/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.arrow
+*.parquet
+*.npy
+*.npz
+runs/
+wandb/
+.trackio/
+*.log
+
+# Local chat client
+node_modules/
+/web/dist/
+/web/storage/
+
+# Isolated installs, builds and local research outputs
+.venv-*/
+*.egg-info/
+/build/
+/dist/
+/artifacts/
+/data/private/
+/local-models/
+/logs/
+/evaluation/sealed/
+/secrets/
+/docs/plans/
+
+# Private project workflow and local provider settings
+/agentic-workflow/
+/AGENTS.md
+/.codex/
+/.claude/
+/.agents/
+/.playwright-mcp/
+/docs/mlops/

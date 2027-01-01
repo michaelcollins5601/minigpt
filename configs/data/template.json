@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "template_id": "tiny-dialogue-v1",
+  "document": ["bos", "content", "eos"],
+  "conversation_prefix": ["bos"],
+  "turn": ["role", "content", "end"]
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "architecture_id": "mg02-v12k",
+  "vocab_size": 12288,
+  "context_length": 1024,
+  "tokenizer_sha256": null,
+  "template_sha256": null,
+  "positions": "learned-absolute",
+  "norm": "pre-layernorm",
+  "ffn": "swiglu",
+  "tied_embeddings": true
+}

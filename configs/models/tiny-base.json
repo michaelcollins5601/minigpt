@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "architecture_id": "tiny-bytes-v1",
+  "vocab_size": 262,
+  "context_length": 32,
+  "tokenizer_sha256": "c4dbd4b45e675b6a94a451c1a740da760fbbdda95aa0651eb6ff1539602ce110",
+  "template_sha256": "4352dda9539d5dc2ffcc31a5327df4775722ed435610f188f6cb81f82c89f3c7",
+  "positions": "learned-absolute",
+  "norm": "pre-layernorm",
+  "ffn": "swiglu",
+  "tied_embeddings": true
+}

@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "rows": [
+    {
+      "location": {
+        "source_id": "stories",
+        "revision": "fixture-v1",
+        "row_id": "cat",
+        "split": "train",
+        "schema_version": 1
+      },
+      "text": "The little cat found a red hat. The little cat wore the red hat.",
+      "schema_version": 1
+    },
+    {
+      "location": {
+        "source_id": "copies",
+        "revision": "fixture-v1",
+        "row_id": "hat",
+        "split": "train",
+        "schema_version": 1
+      },
+      "text": "The  little cat found a red hat.\nThe little cat wore the red hat.",
+      "schema_version": 1
+    },
+    {
+      "location": {
+        "source_id": "stories",
+        "revision": "fixture-v1",
+        "row_id": "boat",
+        "split": "train",
+        "schema_version": 1
+      },
+      "text": "The little boat crossed the bay. The wind filled its little sail.",
+      "schema_version": 1
+    },
+    {
+      "location": {
+        "source_id": "stories",
+        "revision": "fixture-v1",
+        "row_id": "train",
+        "split": "train",
+        "schema_version": 1
+      },
+      "text": "The little train climbed a hill. The train came home at night.",
+      "schema_version": 1
+    },
+    {
+      "location": {
+        "source_id": "facts",
+        "revision": "fixture-v1",
+        "row_id": "birds",
+        "split": "train",
+        "schema_version": 1
+      },
+      "text": "A blue bird has two wings and a small beak. The bird flies home.",
+      "schema_version": 1
+    },
+    {
+      "location": {
+        "source_id": "facts",
+        "revision": "fixture-v1",
+        "row_id": "moon",
+        "split": "train",
+        "schema_version": 1
+      },
+      "text": "The moon shines above the hills. The moon reflects sunlight.",
+      "schema_version": 1
+    },
+    {
+      "location": {
+        "source_id": "facts",
+        "revision": "fixture-v1",
+        "row_id": "sun",
+        "split": "train",
+        "schema_version": 1
+      },
+      "text": "The sun warms the stones. The sun dries the grass.",
+      "schema_version": 1
+    },
+    {
+      "location": {
+        "source_id": "facts",
+        "revision": "fixture-v1",
+        "row_id": "wind",
+        "split": "validation",
+        "schema_version": 1
+      },
+      "text": "The wind turns the blades of the mill.",
+      "schema_version": 1
+    },
+    {
+      "location": {
+        "source_id": "stories",
+        "revision": "fixture-v1",
+        "row_id": "pup",
+        "split": "validation",
+        "schema_version": 1
+      },
+      "text": "The puppy raced across a field.",
+      "schema_version": 1
+    },
+    {
+      "location": {
+        "source_id": "stories",
+        "revision": "fixture-v1",
+        "row_id": "empty",
+        "split": "train",
+        "schema_version": 1
+      },
+      "text": "  ",
+      "schema_version": 1
+    },
+    {
+      "location": {
+        "source_id": "talk",
+        "revision": "fixture-v1",
+        "row_id": "broken",
+        "split": "train",
+        "schema_version": 1
+      },
+      "turns": [
+        {
+          "speaker": "assistant",
+          "text": "No prompt.",
+          "schema_version": 1
+        }
+      ],
+      "schema_version": 1
+    },
+    {
+      "location": {
+        "source_id": "talk",
+        "revision": "fixture-v1",
+        "row_id": "correction",
+        "split": "train",
+        "schema_version": 1
+      },
+      "turns": [
+        {
+          "speaker": "Kai",
+          "text": "My cat is Mia.",
+          "schema_version": 1
+        },
+        {
+          "speaker": "Lee",
+          "text": "Hi Mia!",
+          "schema_version": 1
+        },
+        {
+          "speaker": "Kai",
+          "text": "I meant Eve.",
+          "schema_version": 1
+        },
+        {
+          "speaker": "Kai",
+          "text": "Who is my cat?",
+          "schema_version": 1
+        },
+        {
+          "speaker": "Lee",
+          "text": "Eve.",
+          "schema_version": 1
+        }
+      ],
+      "speakers": [
+        "Kai",
+        "Lee"
+      ],
+      "schema_version": 1
+    },
+    {
+      "location": {
+        "source_id": "talk",
+        "revision": "fixture-v1",
+        "row_id": "sail",
+        "split": "train",
+        "schema_version": 1
+      },
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "What fills a sail?",
+          "schema_version": 1
+        },
+        {
+          "speaker": "assistant",
+          "text": "The wind.",
+          "schema_version": 1
+        }
+      ],
+      "schema_version": 1
+    },
+    {
+      "location": {
+        "source_id": "talk",
+        "revision": "fixture-v1",
+        "row_id": "cloud",
+        "split": "train",
+        "schema_version": 1
+      },
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "What falls from a cloud?",
+          "schema_version": 1
+        },
+        {
+          "speaker": "assistant",
+          "text": "Rain.",
+          "schema_version": 1
+        }
+      ],
+      "schema_version": 1
+    },
+    {
+      "location": {
+        "source_id": "talk",
+        "revision": "fixture-v1",
+        "row_id": "colour",
+        "split": "validation",
+        "schema_version": 1
+      },
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "My bag is red.",
+          "schema_version": 1
+        },
+        {
+          "speaker": "assistant",
+          "text": "Got it.",
+          "schema_version": 1
+        },
+        {
+          "speaker": "user",
+          "text": "What color is it?",
+          "schema_version": 1
+        },
+        {
+          "speaker": "assistant",
+          "text": "Red.",
+          "schema_version": 1
+        }
+      ],
+      "schema_version": 1
+    },
+    {
+      "location": {
+        "source_id": "talk",
+        "revision": "fixture-v1",
+        "row_id": "count",
+        "split": "validation",
+        "schema_version": 1
+      },
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Name two pets.",
+          "schema_version": 1
+        },
+        {
+          "speaker": "assistant",
+          "text": "A dog and a cat.",
+          "schema_version": 1
+        }
+      ],
+      "schema_version": 1
+    },
+    {
+      "location": {
+        "source_id": "talk",
+        "revision": "fixture-v1",
+        "row_id": "fruit",
+        "split": "heldout",
+        "schema_version": 1
+      },
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "Name one fruit.",
+          "schema_version": 1
+        },
+        {
+          "speaker": "assistant",
+          "text": "An apple.",
+          "schema_version": 1
+        }
+      ],
+      "schema_version": 1
+    }
+  ]
+}

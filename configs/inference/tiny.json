@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "profile_id": "tiny-cpu-v1",
+  "device": "cpu",
+  "precision": "fp32",
+  "context_length": 32,
+  "generation": "greedy",
+  "max_new_tokens": 8,
+  "timeout_seconds": 30
+}

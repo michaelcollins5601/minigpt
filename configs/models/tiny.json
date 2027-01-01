@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "candidate_id": "tiny-a",
+  "layers": 2,
+  "width": 64,
+  "heads": 1,
+  "ffn_width": 168
+}

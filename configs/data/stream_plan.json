@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "phase": "pt",
+  "train_updates": [["cat"], ["dog"]],
+  "validation": ["boat"],
+  "targets_per_document": 32
+}

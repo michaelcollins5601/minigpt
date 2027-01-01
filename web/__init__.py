@@ -1,0 +1,1 @@
+"""MiniGPT local chat application."""

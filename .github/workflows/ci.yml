@@ -1,0 +1,16 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked --python 3.13 --extra engine-local --extra web-demo --extra dev
+      - run: uv run --no-sync python -m minigpt.entrypoints.preflight configs
+      - run: uv run --no-sync python -I scripts/smoke_reference.py
+      - run: uv run --no-sync python -m pytest -q
+      - run: uv run --no-sync ruff check .
+      - run: uv run --no-sync mypy
